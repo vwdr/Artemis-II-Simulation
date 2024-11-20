@@ -7,7 +7,9 @@ public class CSVReader : MonoBehaviour {
     [SerializeField]
     string pathToFile;
 
+    public int rowNum { get; private set; } = 0;
     Dictionary<string, string[]> data = new Dictionary<string, string[]>();
+
 
     private void Start()
     {
@@ -25,7 +27,6 @@ public class CSVReader : MonoBehaviour {
             rowCount++;
         }
 
-        int rowNum = 0;
         bool isFirst = true;
         string[,] columnDatas = new string[columnCount, rowCount];
         foreach (var row in rows) {
@@ -46,6 +47,8 @@ public class CSVReader : MonoBehaviour {
                 .Select(x => columnDatas[i, x])
                 .ToArray();
         }
+
+        //Debug.Log(pathToFile + " : " + rowNum + " -> " + GetData("MISSION ELAPSED TIME (mins)", 12980));
     }
 
     public string GetData(string column, int row)
