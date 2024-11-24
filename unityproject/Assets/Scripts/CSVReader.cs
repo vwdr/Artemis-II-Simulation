@@ -11,7 +11,7 @@ public class CSVReader : MonoBehaviour {
     Dictionary<string, string[]> data = new Dictionary<string, string[]>();
 
 
-    private void Start()
+    private void Awake()
     {
         var rows = File.ReadLines(pathToFile);
 
@@ -51,8 +51,13 @@ public class CSVReader : MonoBehaviour {
         //Debug.Log(pathToFile + " : " + rowNum + " -> " + GetData("MISSION ELAPSED TIME (mins)", 12980));
     }
 
+    public string[] GetDataColumn(string column)
+    {
+        return data[column];
+    }
+
     public string GetData(string column, int row)
     {
-        return data[column][row];
+        return GetDataColumn(column)[row];
     }
 }
