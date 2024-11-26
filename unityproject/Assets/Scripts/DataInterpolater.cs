@@ -58,7 +58,7 @@ public static class DataInterpolater {
             transform.position = posA + velA * t + .5f * avgAcceleration * t * t;
         }
 
-        Debug.Log(time);
+        //Debug.Log(time);
     }
 
     public static void setEarthTransform(float time, Transform transform, CSVReader csvReader)
