@@ -27,6 +27,13 @@ public static class DataInterpolater {
             return;
         }
 
+        // km
+        Vector3 posB = new Vector3(
+            float.Parse(csvReader.GetData("Rx(km)[J2000-EARTH]", index)),
+            float.Parse(csvReader.GetData("Ry(km)[J2000-EARTH]", index)),
+            float.Parse(csvReader.GetData("Rz(km)[J2000-EARTH]", index))
+        );
+
         // km/m
         Vector3 velA = new Vector3(
             float.Parse(csvReader.GetData("Vx(km/s)[J2000-EARTH]", index - 1)),
@@ -41,9 +48,17 @@ public static class DataInterpolater {
         ) * 60;
 
         float timeDifference = timeB - timeA;
+
         Vector3 avgAcceleration = (velB - velA) / timeDifference;
-        transform.position = posA + velA * (time - timeA) + .5f * avgAcceleration * (time - timeA) * (time - timeA);
-        //Debug.Log(time);
+        var t = time - timeA;
+        if (timeA == 0) {
+            Vector3 avgJerk = avgAcceleration / time; // 3rd derivative
+            transform.position = posA + velA * t + .333f * avgJerk * t * t * t;
+        } else {
+            transform.position = posA + velA * t + .5f * avgAcceleration * t * t;
+        }
+
+        Debug.Log(time);
     }
 
     public static void setEarthTransform(float time, Transform transform, CSVReader csvReader)
