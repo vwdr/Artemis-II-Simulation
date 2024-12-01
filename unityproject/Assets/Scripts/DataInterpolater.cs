@@ -51,12 +51,10 @@ public static class DataInterpolater {
 
         Vector3 avgAcceleration = (velB - velA) / timeDifference;
         var t = time - timeA;
-        if (timeA == 0) {
-            Vector3 avgJerk = avgAcceleration / time; // 3rd derivative
-            transform.position = posA + velA * t + .333f * avgJerk * t * t * t;
-        } else {
-            transform.position = posA + velA * t + .5f * avgAcceleration * t * t;
-        }
+        transform.position = posA + velA * t +
+            ((timeA == 0)
+                ? .333f * avgAcceleration / time * t * t * t
+                : .5f * avgAcceleration * t * t);
 
         //Debug.Log(time);
     }
