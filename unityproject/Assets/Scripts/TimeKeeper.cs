@@ -5,6 +5,7 @@ public class TimeKeeper : MonoBehaviour {
     public float minutesPerSecond = 1;
     public bool isPaused = false;
     public double elapsedTime = 0; // mission elapsed time in minutes
+    DateTime startTime;
 
     [SerializeField]
     double minTime = 0;
@@ -17,11 +18,13 @@ public class TimeKeeper : MonoBehaviour {
     {
         if (instance) throw new Exception("Only one can remain...");
         instance = this;
+        startTime = new DateTime(2024, 6, 11, 15, 25, 47);
     }
 
     private void FixedUpdate()
     {
         if (isPaused) return;
-        elapsedTime= Math.Max(minTime, Math.Min(elapsedTime + Time.fixedDeltaTime * minutesPerSecond, maxTime));
+        elapsedTime = Math.Max(minTime, Math.Min(elapsedTime + Time.fixedDeltaTime * minutesPerSecond, maxTime));
+        var currentTime = startTime.Add(new TimeSpan(0, (int)elapsedTime, (int)(elapsedTime % 1 * 60)));
     }
 }
