@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public class TimeKeeper : MonoBehaviour {
@@ -11,7 +12,9 @@ public class TimeKeeper : MonoBehaviour {
     double minTime = 0;
     [SerializeField]
     double maxTime = 12983.16997;
-
+    [SerializeField]
+    TextMeshProUGUI text;
+    
     public static TimeKeeper instance;
 
     private void Start()
@@ -26,5 +29,6 @@ public class TimeKeeper : MonoBehaviour {
         if (isPaused) return;
         elapsedTime = Math.Max(minTime, Math.Min(elapsedTime + Time.fixedDeltaTime * minutesPerSecond, maxTime));
         var currentTime = startTime.Add(new TimeSpan(0, (int)elapsedTime, (int)(elapsedTime % 1 * 60)));
+        text.text = currentTime.ToString();
     }
 }
