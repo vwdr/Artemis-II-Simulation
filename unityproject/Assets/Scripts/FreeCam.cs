@@ -102,9 +102,9 @@ public class FreeCam : MonoBehaviour {
         }
 
         hpTransform.SetLocalPosition(new double3(
-            Math.Max(-500000, Math.Min(hpTransform.LocalPosition.x, 500000)),
-            Math.Max(-500000, Math.Min(hpTransform.LocalPosition.y, 500000)),
-            Math.Max(-500000, Math.Min(hpTransform.LocalPosition.z, 500000))
+            Math.Max(-400000, Math.Min(hpTransform.LocalPosition.x, 100000)),
+            Math.Max(-400000, Math.Min(hpTransform.LocalPosition.y, 100000)),
+            Math.Max(-400000, Math.Min(hpTransform.LocalPosition.z, 100000))
         ));
     }
 

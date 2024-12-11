@@ -15,5 +15,6 @@ public class Earth : MonoBehaviour {
     private void FixedUpdate()
     {
         DataInterpolater.SetEarthTransform(TimeKeeper.instance.elapsedTime, hpTransform, csvReader);
+        hpTransform.LocalRotation = Quaternion.Euler(0, -(float)TimeKeeper.instance.elapsedTime * .25f, 0);
     }
 }
