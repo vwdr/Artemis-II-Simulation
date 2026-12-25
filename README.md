@@ -31,6 +31,6 @@ Paths are relative to `unityproject/`.
 
 ## My contribution
 
-I’m Ved Dwivedi. I worked with Aryan on the [JPS Astrohawks submission](https://github.com/def-SpaceWar/jps-nasa-astrohawks) for NASA’s App Development Challenge. I built spacecraft models and helped implement the link-budget calculation in `DataInterpolater.SetSatellite`. We coded together on Aryan’s laptop, so commits under his account include work we did together.
+Created for the [JPS Astrohawks submission](https://github.com/def-SpaceWar/jps-nasa-astrohawks) to NASA’s 2024 App Development Challenge. I built spacecraft models and helped implement the link-budget calculation in `DataInterpolater.SetSatellite`. 
 
-NASA supplied the mission data. We used Unity’s High Precision Framework for large-scale coordinates and its Universal Render Pipeline for rendering. I occasionally used ChatGPT for short code suggestions, much like autocomplete.
+NASA supplied the mission data. We used Unity’s High Precision Framework for large-scale coordinates and its Universal Render Pipeline for rendering. Occasional use AI-assisted programming was used for short code suggestions, much like autocomplete.
