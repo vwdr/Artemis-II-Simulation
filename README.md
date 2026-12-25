@@ -33,4 +33,4 @@ Paths are relative to `unityproject/`.
 
 Created for the [JPS Astrohawks submission](https://github.com/def-SpaceWar/jps-nasa-astrohawks) to NASA’s 2024 App Development Challenge. I built spacecraft models and helped implement the link-budget calculation in `DataInterpolater.SetSatellite`. 
 
-NASA supplied the mission data. We used Unity’s High Precision Framework for large-scale coordinates and its Universal Render Pipeline for rendering. Occasional use AI-assisted programming was used for short code suggestions, much like autocomplete.
+NASA supplied the mission data. We used Unity’s High Precision Framework for large-scale coordinates and its Universal Render Pipeline for rendering. AI-assisted programming was used for short code suggestions, much like autocomplete.
