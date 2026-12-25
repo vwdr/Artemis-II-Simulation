@@ -4,7 +4,7 @@ This Unity simulation replays NASA’s Artemis II trajectory data to show which 
 
 ## Run in Unity
 
-Install Git, then install Unity **6000.0.24f1** through Unity Hub. With access to this private repository, run the following on macOS using the default Hub install location.
+Install Git, then install Unity **6000.0.24f1** through Unity Hub. On macOS with the default Hub install location, run the following commands.
 
 ```sh
 git clone https://github.com/vwdr/Artemis-II-Simulation.git
